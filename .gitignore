@@ -1,0 +1,32 @@
+﻿.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+backups/
+exports/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+*.zip
+.DS_Store
+
+# Generated data
+*.csv
+
+# Archived legacy implementations
+archive/
+
+# Generated backfill and audit data
+data/backfill/
+data/historical_team_audit.json
+data/six_season_game_manifest.json
+
+# Local databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+*.csv
