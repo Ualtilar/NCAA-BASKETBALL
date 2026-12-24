@@ -30,3 +30,13 @@ data/six_season_game_manifest.json
 *.sqlite
 *.sqlite3
 *.csv
+
+# Backup and temporary files
+*.bak*
+*.backup_*
+*.position_backup
+data/backtest/checkpoint.tmp
+
+# Large generated audit datasets
+pass_first_audit_dataset.json
+pass_first_audit_dataset.json.gz

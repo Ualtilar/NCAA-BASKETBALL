@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15T07:24:24.239327+00:00",
+  "total_candidates": 30048,
+  "processed": 960,
+  "successful": 960,
+  "excluded": 0,
+  "errors": 0,
+  "remaining": 29088
+}

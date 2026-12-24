@@ -1,0 +1,40 @@
+NCAA SCOUTING — ARCHETYPE APP INTEGRATION
+
+Copy these files into the existing project root, preserving the folder structure.
+
+REPLACE:
+  app.py
+  analytics/archetype_engine/season_player_features.py
+  tests/archetype_engine/test_season_player_features.py
+
+ADD:
+  analytics/archetype_engine/app_profiles.py
+  tests/archetype_engine/test_app_profiles.py
+
+WHAT THIS ADDS:
+- Adds an Archetype Fit & Opponent Evidence section to the existing Streamlit player page.
+- Adds Pass-First Point Guard, Scoring Guard, 3-and-D Wing, and Two-Way Big presets.
+- Allows a custom profile with selectable metrics and editable metric weights.
+- Displays fit score, D-I rank, data coverage, sample reliability, opponent-rating coverage,
+  metric-level opponent difficulty, and evidence-confidence index separately.
+- Supports season and cutoff selection.
+- Uses the unified scouting DB in strict read-only mode through the existing adapter.
+- Caches season feature builds, invalidating when the DB or enrichment file changes.
+- Restricts DB reads to the selected season's date range instead of scanning all seasons.
+- Adds cutoff metadata so evaluation and comparison populations can be checked consistently.
+
+VALIDATION PERFORMED:
+- 167 archetype tests passed.
+- Python compilation passed for app.py and the new/modified engine modules.
+- The local real-database integration test was not run in this environment.
+
+AFTER COPYING:
+1. From the project root run:
+   .\.venv\Scripts\python.exe scripts\run_archetype_tests.py
+2. Restart Streamlit.
+3. Open a player page and scroll to “Archetype Fit & Opponent Evidence”.
+4. Select a profile, adjust weights if desired, choose season/cutoff, and click “Evaluate archetype fit”.
+
+NOTE:
+The first evaluation for a season/cutoff may take a few minutes. Later reruns use Streamlit's
+cache until the database or enriched-game file changes. No database writes are performed.

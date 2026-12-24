@@ -1,0 +1,28 @@
+{
+  "dataset_name": "ncaa_opponent_strength_backtest",
+  "schema_version": "1.0.0",
+  "dataset_version": "2026-12-21",
+  "source": "ESPN men's college basketball summary API",
+  "database_source": "data/unified_scouting.db",
+  "division": "NCAA Division I",
+  "seasons": [
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26",
+    "2026-27"
+  ],
+  "required_team_stats": [
+    "points",
+    "field_goals_attempted",
+    "free_throws_attempted",
+    "offensive_rebounds",
+    "total_turnovers"
+  ],
+  "possessions_formula": "FGA - OREB + TO + 0.475 * FTA",
+  "game_possessions_formula": "(team_a_possessions + team_b_possessions) / 2",
+  "neutral_site_source": "ESPN header.competitions[0].neutralSite",
+  "rating_method": "date-aware iterative possession-weighted opponent adjustment",
+  "production_database_write": false
+}

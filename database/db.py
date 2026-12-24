@@ -15,7 +15,7 @@ PLAYS_CSV = Path(r"C:\Users\Umut\Desktop\NCAA Scouting\play_by_play.csv")
 
 
 def connect():
-    return sqlite3.connect(DB_PATH)
+    return sqlite3.connect(DB_PATH, timeout=60)
 
 def connect_historical():
     historical_db_path = DATA_DIR / "historical_scouting.db"

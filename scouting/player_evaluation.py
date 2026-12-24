@@ -340,6 +340,8 @@ def generate_scouting_report(player_id, player_name, position):
     current_season_games = get_player_game_log(
         player_id,
         season_start="2026-11-01"
+
+
     )
 
     player = evaluate_player(
@@ -359,6 +361,7 @@ def generate_scouting_report(player_id, player_name, position):
 
     score_breakdown = {
         "scoring": player["scoring_score"],
+
         "efficiency": player["efficiency_score"],
         "playmaking": player["playmaking_score"],
         "rebounding": player["rebounding_score"],

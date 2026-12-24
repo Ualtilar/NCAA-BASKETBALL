@@ -1,0 +1,23 @@
+NEXT STEP
+
+This archive is the implementation blueprint and initial archetype registry, not the actual application source.
+
+To let ChatGPT inspect, debug and implement the real application, upload a separate ZIP of the project source. Include:
+- app.py and NCAA_Archetype_App_Integration/app.py
+- analytics/
+- collectors/
+- database/ (code only; exclude database files)
+- scripts/ (relevant source)
+- tests/
+- requirements.txt or pyproject.toml
+- relevant config JSON files
+
+Exclude:
+- .venv/
+- *.db, *.sqlite, *.sqlite3
+- backups/
+- __pycache__/
+- .git/ unless specifically requested
+- exports and large raw data folders
+
+Never include API keys, passwords, tokens, or other secrets.

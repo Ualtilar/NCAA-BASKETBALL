@@ -239,6 +239,11 @@ def collect_cycle(conn):
                 final_count += 1
 
         except Exception as error:
+            try:
+                conn.rollback()
+            except Exception as rollback_error:
+                print(f"Rollback failed for game {game_id}: {rollback_error}")
+
             print(f"Error collecting game {game_id}: {error}")
 
     print(
